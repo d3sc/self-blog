@@ -4,10 +4,8 @@
     content="About the author of Field Notes."
   /></svelte:head
 >
-<article class="prose">
-  <p class="text-sm font-semibold uppercase tracking-widest text-amber-700">
-    About
-  </p>
+<article class="blog-prose blog-about">
+  <p class="blog-eyebrow">About</p>
   <h1>A place for unfinished thoughts.</h1>
   <p>
     Field Notes is a personal space for writing about software, systems, and the

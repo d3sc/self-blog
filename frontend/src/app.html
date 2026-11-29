@@ -3,6 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        document.documentElement.dataset.blogTheme = localStorage.getItem("field-notes-blog-theme") === "light" ? "light" : "dark";
+      } catch {
+        document.documentElement.dataset.blogTheme = "dark";
+      }
+    </script>
     %sveltekit.head%
   </head>
   <body>

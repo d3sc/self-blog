@@ -1,0 +1,548 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+:root:has(.public-blog) {
+  background: #111a16;
+  color-scheme: dark;
+}
+:root[data-blog-theme="light"]:has(.public-blog) {
+  background: #f2f2e9;
+  color-scheme: light;
+}
+.public-blog {
+  --blog-bg: #111a16;
+  --blog-surface: #1a2720;
+  --blog-ink: #f1eee4;
+  --blog-muted: #aebdb2;
+  --blog-line: #3b5043;
+  --blog-accent: #8ff0ad;
+  --blog-accent-ink: #10281b;
+  background: var(--blog-bg);
+  color: var(--blog-ink);
+  min-height: 100svh;
+  font:
+    400 16px/1.65 "DM Sans",
+    sans-serif;
+}
+[data-blog-theme="light"] .public-blog {
+  --blog-bg: #f2f2e9;
+  --blog-surface: #e6ebe2;
+  --blog-ink: #162b20;
+  --blog-muted: #4d6455;
+  --blog-line: #b0c0b2;
+  --blog-accent: #225e3b;
+  --blog-accent-ink: #f5f6ee;
+}
+.public-blog *,
+.public-blog *::before,
+.public-blog *::after {
+  box-sizing: border-box;
+}
+.public-blog a {
+  color: inherit;
+  text-decoration: none;
+}
+.public-blog a:hover {
+  color: var(--blog-accent);
+}
+.public-blog :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--blog-accent);
+  outline-offset: 5px;
+}
+.public-blog button {
+  cursor: pointer;
+}
+.public-blog ::selection {
+  background: var(--blog-accent);
+  color: var(--blog-accent-ink);
+}
+.public-blog h1,
+.public-blog h2,
+.public-blog h3,
+.public-blog h4,
+.public-blog h5,
+.public-blog h6 {
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.public-blog .blog-container {
+  width: min(1328px, calc(100% - 112px));
+  margin-inline: auto;
+}
+.public-blog .blog-header {
+  border-bottom: 1px solid var(--blog-line);
+}
+.public-blog .blog-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 94px;
+}
+.public-blog .blog-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.public-blog .brand-mark,
+.public-blog .footer-mark {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--blog-accent);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+}
+.public-blog .brand-mark {
+  font-size: 37px;
+  line-height: 1;
+  color: var(--blog-ink);
+}
+.public-blog .brand-text {
+  font:
+    400 9px/1.4 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--blog-muted);
+}
+.public-blog .blog-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 13px;
+}
+.public-blog .blog-links > a {
+  padding-block: 12px;
+}
+.public-blog .blog-links [aria-current="page"] {
+  color: var(--blog-accent);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.public-blog .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--blog-line);
+  padding: 9px 13px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--blog-ink);
+  font: inherit;
+}
+.public-blog .theme-toggle:hover {
+  background: var(--blog-surface);
+}
+.public-blog .blog-main {
+  min-height: 65vh;
+  padding-block: 76px 96px;
+}
+.public-blog .blog-eyebrow,
+.public-blog .blog-meta,
+.public-blog .intro-bottom,
+.public-blog .read-note,
+.public-blog .back-notes,
+.public-blog .blog-pagination,
+.public-blog .blog-footer {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.015em;
+}
+.public-blog .blog-eyebrow {
+  color: var(--blog-accent);
+  margin: 0 0 26px;
+}
+.public-blog .journal-intro h1 {
+  font-size: clamp(58px, 8vw, 104px);
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+  margin: 0;
+}
+.public-blog .journal-intro h1 span {
+  color: var(--blog-accent);
+}
+.public-blog .intro-copy {
+  max-width: 42ch;
+  color: var(--blog-muted);
+  margin-block: 26px 44px;
+  font-size: 18px;
+}
+.public-blog .intro-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--blog-line);
+  color: var(--blog-muted);
+}
+.public-blog .journal-section {
+  margin-top: 72px;
+}
+.public-blog .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+.public-blog .section-heading h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.public-blog .blog-meta {
+  color: var(--blog-muted);
+}
+.public-blog .note-card {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 32px;
+  border-top: 1px solid var(--blog-line);
+  padding-block: 32px;
+}
+.public-blog .note-card > time {
+  padding-top: 7px;
+}
+.public-blog .note-card h3 {
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 0;
+}
+.public-blog .note-card h3 span {
+  font-size: 24px;
+  color: var(--blog-accent);
+}
+.public-blog .note-copy {
+  min-width: 0;
+}
+.public-blog .note-copy p {
+  max-width: 65ch;
+  color: var(--blog-muted);
+  margin: 14px 0 20px;
+  overflow-wrap: anywhere;
+}
+.public-blog .read-note {
+  display: inline-block;
+  color: var(--blog-accent);
+  padding-block: 8px;
+}
+.public-blog .read-note span[aria-hidden] {
+  display: inline-block;
+  margin-left: 12px;
+  transition: transform 0.15s ease;
+}
+.public-blog .read-note:hover span[aria-hidden] {
+  transform: translateX(4px);
+}
+.public-blog .blog-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--blog-line);
+}
+.public-blog [aria-disabled="true"] {
+  color: var(--blog-muted);
+}
+.public-blog .blog-state {
+  padding: 28px;
+  background: var(--blog-surface);
+  border: 1px solid var(--blog-line);
+}
+.public-blog .blog-text-button {
+  color: var(--blog-accent);
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  margin-left: 18px;
+  min-height: 44px;
+}
+.public-blog .blog-footer {
+  border-top: 1px solid var(--blog-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-block: 28px 36px;
+  color: var(--blog-muted);
+}
+.public-blog .footer-mark {
+  font-size: 22px;
+  margin-right: 14px;
+}
+.public-blog .blog-article {
+  max-width: 70ch;
+  margin-inline: auto;
+  min-width: 0;
+}
+.public-blog .back-notes {
+  display: inline-block;
+  color: var(--blog-accent);
+  padding-block: 8px;
+}
+.public-blog .article-heading {
+  margin-block: 42px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--blog-line);
+}
+.public-blog .article-heading h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  margin: 18px 0;
+}
+.public-blog .article-deck {
+  font-size: 20px;
+  color: var(--blog-muted);
+  overflow-wrap: anywhere;
+}
+.public-blog .blog-prose {
+  max-width: 70ch;
+  font-size: 17px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.public-blog .blog-prose > :first-child {
+  margin-top: 0;
+}
+.public-blog .blog-prose :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.8em 0 0.7em;
+  scroll-margin-top: 24px;
+}
+.public-blog .blog-prose h1 {
+  font-size: 2.1em;
+}
+.public-blog .blog-prose h2 {
+  font-size: 1.8em;
+}
+.public-blog .blog-prose h3 {
+  font-size: 1.4em;
+}
+.public-blog .blog-prose :is(h4, h5, h6) {
+  font-size: 1.15em;
+}
+.public-blog .blog-prose :is(p, ul, ol, blockquote, pre, table, figure) {
+  margin-block: 1.25em;
+}
+.public-blog .blog-prose :is(ul, ol) {
+  padding-left: 1.6em;
+}
+.public-blog .blog-prose ul {
+  list-style: disc;
+}
+.public-blog .blog-prose ol {
+  list-style: decimal;
+}
+.public-blog .blog-prose li {
+  padding-left: 0.25em;
+  margin-block: 0.35em;
+}
+.public-blog .blog-prose li::marker {
+  color: var(--blog-accent);
+}
+.public-blog .blog-prose blockquote {
+  margin-inline: 0;
+  border-left: 3px solid var(--blog-accent);
+  padding: 4px 24px;
+  background: var(--blog-surface);
+  color: var(--blog-muted);
+}
+.public-blog .blog-prose a {
+  color: var(--blog-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.public-blog .blog-prose code {
+  font:
+    0.85em/1.7 "IBM Plex Mono",
+    monospace;
+  background: var(--blog-surface);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+.public-blog .blog-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--blog-line);
+  border-radius: 3px;
+  padding: 22px;
+  background: var(--blog-surface);
+  color: var(--blog-ink);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.public-blog .blog-prose pre code {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.public-blog .blog-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 3px;
+}
+.public-blog .blog-prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.public-blog .blog-prose :is(th, td) {
+  border: 1px solid var(--blog-line);
+  padding: 10px 15px;
+  min-width: 100px;
+  text-align: left;
+}
+.public-blog .blog-prose th {
+  background: var(--blog-surface);
+  font-weight: 600;
+}
+.public-blog .blog-prose hr {
+  border: 0;
+  border-top: 1px solid var(--blog-line);
+  margin-block: 40px;
+}
+.public-blog .article-footer {
+  border-top: 1px solid var(--blog-line);
+  padding-top: 30px;
+  margin-top: 64px;
+  color: var(--blog-accent);
+}
+.public-blog .blog-about {
+  margin-inline: auto;
+}
+.public-blog .blog-about > h1 {
+  font-size: clamp(40px, 5vw, 64px);
+}
+.public-blog .blog-error-page p {
+  color: var(--blog-muted);
+}
+.public-blog .blog-error-page p:first-child {
+  color: var(--blog-accent);
+}
+.public-blog .skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 20px;
+  transform: translateY(-180%);
+  padding: 12px 18px;
+  background: var(--blog-accent);
+  color: var(--blog-accent-ink);
+}
+.public-blog .skip-link:focus {
+  transform: none;
+}
+.public-blog .blog-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 700px) {
+  .public-blog .blog-container {
+    width: calc(100% - 40px);
+  }
+  .public-blog .blog-nav {
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-block: 22px 16px;
+  }
+  .public-blog .blog-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .public-blog .blog-main {
+    padding-block: 48px 64px;
+  }
+  .public-blog .intro-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .public-blog .journal-section {
+    margin-top: 48px;
+  }
+  .public-blog .section-heading .blog-meta {
+    font-size: 10px;
+  }
+  .public-blog .note-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .public-blog .blog-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .public-blog .blog-prose {
+    font-size: 16px;
+  }
+  .public-blog .blog-prose pre {
+    padding: 16px;
+  }
+  .public-blog .blog-pagination {
+    font-size: 11px;
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-blog *,
+  .public-blog *::before,
+  .public-blog *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.public-blog .brand-slash {
+  color: var(--blog-accent);
+  margin-left: 4px;
+  font-weight: 400;
+}
+.public-blog .theme-toggle {
+  font-size: 18px;
+  min-width: 44px;
+  justify-content: center;
+  border: 0;
+  border-left: 1px solid var(--blog-line);
+}
+.public-blog .journal-intro {
+  animation: blog-enter 0.35s ease-out;
+}
+@keyframes blog-enter {
+  from {
+    opacity: 0.9;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

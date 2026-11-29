@@ -1,5 +1,6 @@
 <script lang="ts">
   import { invalidateAll } from "$app/navigation";
+  import { formatPostDate } from "$lib/site";
   import type { PageData } from "./$types";
   export let data: PageData;
   $: posts = data.posts;
@@ -8,57 +9,72 @@
   $: totalPages = posts?.pagination.totalPages ?? 0;
 </script>
 
-<svelte:head
-  ><title>Field Notes — Personal blog</title><meta
+<svelte:head>
+  <title>Journal — Developer Field Notes</title>
+  <meta
     name="description"
-    content="A personal blog of thoughts and experiments."
-  /></svelte:head
->
-<section class="mb-12 max-w-2xl">
-  <p
-    class="mb-3 text-sm font-semibold uppercase tracking-widest text-amber-700"
-  >
-    Personal blog
-  </p>
-  <h1 class="text-5xl font-bold tracking-tight">Ideas worth keeping.</h1>
-  <p class="mt-5 text-lg text-stone-600">
+    content="Notes on building software, working with systems, and learning along the way."
+  />
+</svelte:head>
+<section class="journal-intro" aria-labelledby="journal-title">
+  <p class="blog-eyebrow">/ Journal</p>
+  <h1 id="journal-title">Ideas worth<br />keeping<span>.</span></h1>
+  <p class="intro-copy">
     Notes on building, learning, and making sense of the world.
   </p>
-</section>
-{#if !posts && !error}<p aria-live="polite">
-    Loading posts…
-  </p>{:else if error}<div
-    class="rounded border border-red-200 bg-red-50 p-4 text-red-800"
-  >
-    {error}<button class="ml-3 underline" on:click={() => invalidateAll()}
-      >Retry</button
+  <div class="intro-bottom">
+    <span>Software / Systems / Experiments</span><span
+      >Developer field notes</span
     >
-  </div>{:else if posts?.items.length === 0}<p class="text-stone-600">
-    No published posts yet.
-  </p>{:else}<div class="grid gap-8 md:grid-cols-2">
-    {#each posts?.items ?? [] as post}<article
-        class="border-t-2 border-stone-900 pt-4"
-      >
-        <p class="text-sm text-stone-500">
-          {new Date(post.publishedAt ?? post.createdAt).toLocaleDateString()}
-        </p>
-        <h2 class="mt-2 text-2xl font-semibold">
-          <a class="hover:text-amber-700" href={"/" + post.slug}>{post.title}</a
-          >
-        </h2>
-        <p class="mt-2 text-stone-600">{post.excerpt}</p>
-        <a
-          class="mt-4 inline-block text-sm font-semibold underline"
-          href={"/" + post.slug}>Read article →</a
-        >
-      </article>{/each}
   </div>
-  {#if totalPages > 1}<div class="mt-12 flex items-center gap-4">
-      <a
-        aria-disabled={page <= 1}
-        href={page > 1 ? `/?page=${page - 1}` : undefined}>← Newer</a
-      ><span>Page {page} of {totalPages}</span><a
-        aria-disabled={page >= totalPages}
-        href={page < totalPages ? `/?page=${page + 1}` : undefined}>Older →</a
+</section>
+<section class="journal-section" aria-labelledby="notes-title">
+  <div class="section-heading">
+    <h2 id="notes-title">All notes</h2>
+    <span class="blog-meta">Chronological journal</span>
+  </div>
+  {#if !posts && !error}
+    <p class="blog-state" aria-live="polite">Loading posts…</p>
+  {:else if error}
+    <div class="blog-state blog-error" role="alert">
+      {error}<button class="blog-text-button" on:click={() => invalidateAll()}
+        >Retry</button
       >
-    </div>{/if}{/if}
+    </div>
+  {:else if posts?.items.length === 0}
+    <p class="blog-state">No published posts yet.</p>
+  {:else}
+    <div class="notes-list">
+      {#each posts?.items ?? [] as post (post.id)}
+        <article class="note-card">
+          <time class="blog-meta" datetime={post.publishedAt ?? post.createdAt}
+            >{formatPostDate(post.publishedAt ?? post.createdAt)}</time
+          >
+          <div class="note-copy">
+            <h3>
+              <a href={"/" + post.slug}
+                >{post.title}<span aria-hidden="true"> ↗</span></a
+              >
+            </h3>
+            {#if post.excerpt}<p>{post.excerpt}</p>{/if}
+            <a class="read-note" href={"/" + post.slug}
+              >Read article <span aria-hidden="true">→</span><span
+                class="blog-sr-only">: {post.title}</span
+              ></a
+            >
+          </div>
+        </article>
+      {/each}
+    </div>
+    {#if totalPages > 1}
+      <nav class="blog-pagination" aria-label="Journal pagination">
+        {#if page > 1}<a href={`/?page=${page - 1}`}>← Newer</a>{:else}<span
+            aria-disabled="true">← Newer</span
+          >{/if}
+        <span>Page {page} of {totalPages}</span>
+        {#if page < totalPages}<a href={`/?page=${page + 1}`}>Older →</a
+          >{:else}<span aria-disabled="true">Older →</span>{/if}
+      </nav>
+    {/if}
+  {/if}
+</section>

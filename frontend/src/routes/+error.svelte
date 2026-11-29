@@ -8,7 +8,7 @@
     content="noindex"
   /></svelte:head
 >
-<div class="py-16 text-center">
+<div class="blog-error-page py-16 text-center">
   <p class="text-sm uppercase tracking-widest text-amber-700">{page.status}</p>
   <h1 class="mt-3 text-4xl font-bold">
     {page.status === 404 ? "That page wandered off." : "Something went wrong."}
