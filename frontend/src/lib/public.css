@@ -536,6 +536,226 @@
 .public-blog .journal-intro {
   animation: blog-enter 0.35s ease-out;
 }
+.public-blog {
+  --blog-error: #ffb4ab;
+}
+[data-blog-theme="light"] .public-blog {
+  --blog-error: #9f2820;
+}
+.public-blog .terminal-accent {
+  color: var(--blog-accent);
+}
+.public-blog .login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+  align-items: center;
+  padding-block: 24px 40px;
+}
+.public-blog .login-intro h1 {
+  font-size: clamp(48px, 5.7vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+.public-blog .login-form {
+  border: 1px solid var(--blog-line);
+  background: var(--blog-surface);
+  padding: clamp(24px, 4vw, 48px);
+  max-width: 500px;
+  width: 100%;
+}
+.public-blog .login-form h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.public-blog .terminal-form label {
+  display: block;
+  font-size: 14px;
+  margin: 24px 0 8px;
+}
+.public-blog :is(.terminal-form, .workspace) :is(input, textarea, select) {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--blog-line);
+  background: var(--blog-bg);
+  color: var(--blog-ink);
+  border-radius: 3px;
+  padding: 12px 14px;
+  font: inherit;
+}
+.public-blog :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--blog-accent);
+  outline-offset: 3px;
+}
+.public-blog input::placeholder,
+.public-blog textarea::placeholder {
+  color: var(--blog-muted);
+  opacity: 1;
+}
+.public-blog .terminal-button,
+.public-blog .workspace button[type="submit"],
+.public-blog .workspace button.bg-stone-900 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 3px;
+  border: 1px solid var(--blog-accent);
+  background: var(--blog-accent);
+  color: var(--blog-accent-ink);
+  font:
+    500 14px/1.5 "DM Sans",
+    sans-serif;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+.public-blog .terminal-button:hover {
+  transform: translateY(-2px);
+  color: var(--blog-accent-ink);
+}
+.public-blog .login-form .terminal-button {
+  width: 100%;
+  margin-top: 28px;
+}
+.public-blog button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.public-blog .form-hint {
+  font-size: 14px;
+  color: var(--blog-muted);
+  margin-block: 14px;
+}
+.public-blog .terminal-alert {
+  color: var(--blog-error);
+  background: var(--blog-surface);
+  border: 1px solid currentColor;
+  padding: 16px;
+  margin-block: 20px;
+  overflow-wrap: anywhere;
+}
+.public-blog .terminal-success {
+  color: var(--blog-accent);
+  padding-block: 16px;
+}
+.public-blog .workspace-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-bottom: 1px solid var(--blog-line);
+  padding-bottom: 36px;
+}
+.public-blog .workspace-heading h1 {
+  font-size: clamp(44px, 6vw, 72px);
+  margin: 0;
+}
+.public-blog .post-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 28px;
+}
+.public-blog .filter-button {
+  min-height: 44px;
+  border: 1px solid var(--blog-line);
+  padding: 8px 18px;
+  color: var(--blog-muted);
+  border-radius: 3px;
+  text-transform: capitalize;
+}
+.public-blog .filter-button[aria-pressed="true"] {
+  background: var(--blog-accent);
+  border-color: var(--blog-accent);
+  color: var(--blog-accent-ink);
+}
+.public-blog .admin-post-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding-block: 28px;
+  border-top: 1px solid var(--blog-line);
+}
+.public-blog .admin-post-row h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  margin: 8px 0;
+}
+.public-blog .post-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+}
+.public-blog .post-actions :is(a, button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.public-blog .post-actions a,
+.public-blog .post-status {
+  color: var(--blog-accent);
+}
+.public-blog .delete-post {
+  color: var(--blog-error);
+}
+.public-blog .nav-logout {
+  min-height: 44px;
+  padding: 8px;
+}
+.public-blog .nav-logout:hover,
+.public-blog .filter-button:hover {
+  outline: 1px solid var(--blog-accent);
+  outline-offset: 2px;
+}
+.public-blog .workspace {
+  min-width: 0;
+}
+.public-blog .workspace form > div {
+  min-width: 0;
+}
+.public-blog .workspace :is(.text-stone-500, .text-stone-600, .text-amber-700) {
+  color: var(--blog-muted);
+}
+.public-blog .workspace :is(.text-red-800, .text-red-700) {
+  color: var(--blog-error);
+  background: var(--blog-surface);
+}
+.public-blog .workspace .text-green-800 {
+  color: var(--blog-accent);
+  background: var(--blog-surface);
+}
+.public-blog .editor-preview {
+  border-color: var(--blog-line);
+  background: var(--blog-surface);
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .public-blog .login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 0;
+  }
+  .public-blog .login-intro .intro-copy {
+    margin-bottom: 16px;
+  }
+  .public-blog .login-form {
+    max-width: none;
+  }
+  .public-blog .admin-post-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .public-blog .blog-links {
+    flex-wrap: wrap;
+  }
+}
 @keyframes blog-enter {
   from {
     opacity: 0.9;

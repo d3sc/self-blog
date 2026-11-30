@@ -110,7 +110,7 @@
             bind:value={input.content}></textarea></label
         >
         <h2 class="mt-4 font-semibold">Preview</h2>
-        <div class="prose mt-2 rounded border bg-white p-4">
+        <div class="blog-prose editor-preview mt-2 rounded border p-4">
           {@html renderMarkdown(input.content)}
         </div>
       </div>

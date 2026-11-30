@@ -1,0 +1,41 @@
+{
+  "public": [
+    {
+      "width": 360,
+      "status": "passed",
+      "checks": [
+        "real browser form POST → 401 invalid_credentials (not origin_denied)",
+        "trusted-origin empty request → 400 validation_error",
+        "foreign origin → 403 origin_rejected",
+        "unauthenticated admin redirects to HTTPS public login without internal port",
+        "dark/light",
+        "keyboard focus",
+        "no horizontal overflow",
+        "no page errors"
+      ],
+      "successfulLogin": "not verified: no authorized production credentials supplied"
+    },
+    {
+      "width": 1440,
+      "status": "passed",
+      "checks": [
+        "real browser form POST → 401 invalid_credentials (not origin_denied)",
+        "trusted-origin empty request → 400 validation_error",
+        "foreign origin → 403 origin_rejected",
+        "unauthenticated admin redirects to HTTPS public login without internal port",
+        "dark/light",
+        "keyboard focus",
+        "no horizontal overflow",
+        "no page errors"
+      ],
+      "successfulLogin": "not verified: no authorized production credentials supplied"
+    }
+  ],
+  "isolated": [],
+  "limitations": [
+    "Public article 360px not available: no published posts returned.",
+    "Public article 1440px not available: no published posts returned."
+  ],
+  "cleanup": true,
+  "error": "AssertionError [ERR_ASSERTION]: isolated backend readiness\n    at file:///home/tpang/documents/self-blog/scripts/auth-admin-qa.mjs:68:213"
+}

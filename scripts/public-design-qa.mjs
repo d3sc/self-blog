@@ -92,10 +92,10 @@ try {
     assert.equal(await page.locator('.journal-intro').evaluate(e=>getComputedStyle(e).animationName),'none');
     mode='empty'; await page.reload(); await page.getByText('No published posts yet.').waitFor();
     mode='error'; await page.reload(); await page.locator('[role="alert"]').waitFor(); mode='normal'; await page.getByRole('button',{name:'Retry'}).click(); await page.locator('.note-card').waitFor();
-    await page.goto('http://127.0.0.1:5185/login'); assert.equal(await page.locator('.public-blog').count(),0); await page.getByRole('heading',{name:'Admin login'}).waitFor();
-    assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).fontFamily),'ui-sans-serif, system-ui, sans-serif');
+    await page.goto('http://127.0.0.1:5185/login'); assert.equal(await page.locator('.public-blog').count(),1); await page.getByRole('heading',{name:'Admin login'}).waitFor();
+    assert.match(await page.locator('.public-blog').evaluate(e=>getComputedStyle(e).fontFamily),/DM Sans/);
     assert.deepEqual(errors,[]);
-    results.push({width,status:'passed',checks:['portfolio detail → Blog in ID/EN','exact external href + click request','active nav','focus outline','light/dark screenshots','blog list → article → end → list','theme persisted on reload','native code scrolling','no horizontal overflow','pagination','logo/home','portfolio backlink','empty/error/retry','legacy login shell','reduced motion','no page errors'],data:'Explicit in-memory UI fixture, no live article/database touched'});
+    results.push({width,status:'passed',checks:['portfolio detail → Blog in ID/EN','exact external href + click request','active nav','focus outline','light/dark screenshots','blog list → article → end → list','theme persisted on reload','native code scrolling','no horizontal overflow','pagination','logo/home','portfolio backlink','empty/error/retry','shared terminal login shell','reduced motion','no page errors'],data:'Explicit in-memory UI fixture, no live article/database touched'});
     await context.close(); console.log('PASS',width);
   }
   const normal = await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});

@@ -13,4 +13,6 @@
 </script>
 
 <svelte:head><meta name="robots" content="noindex,nofollow" /></svelte:head>
-{#if authorized}<slot />{:else}<p role="status">Checking your session…</p>{/if}
+{#if authorized}<div class="workspace"><slot /></div>{:else}<p role="status">
+    Checking your session…
+  </p>{/if}

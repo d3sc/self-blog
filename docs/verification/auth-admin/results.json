@@ -1,0 +1,71 @@
+{
+  "public": [],
+  "isolated": [
+    {
+      "width": 360,
+      "status": "passed",
+      "checks": [
+        "real browser login 200",
+        "dashboard redirect",
+        "authenticated refresh / me 200",
+        "CSRF missing rejected 403",
+        "article seed/readback in isolated DB only",
+        "dashboard filters",
+        "open existing editor and new editor without saves",
+        "both themes",
+        "article/code/image/table",
+        "native overflow containment",
+        "return to list",
+        "real browser logout 204",
+        "me 401 and admin denied after logout",
+        "no page errors"
+      ],
+      "data": "Disposable PostgreSQL/Go account and article only; no production identity or session used"
+    },
+    {
+      "width": 768,
+      "status": "passed",
+      "checks": [
+        "real browser login 200",
+        "dashboard redirect",
+        "authenticated refresh / me 200",
+        "CSRF missing rejected 403",
+        "article seed/readback in isolated DB only",
+        "dashboard filters",
+        "open existing editor and new editor without saves",
+        "both themes",
+        "article/code/image/table",
+        "native overflow containment",
+        "return to list",
+        "real browser logout 204",
+        "me 401 and admin denied after logout",
+        "no page errors"
+      ],
+      "data": "Disposable PostgreSQL/Go account and article only; no production identity or session used"
+    },
+    {
+      "width": 1440,
+      "status": "passed",
+      "checks": [
+        "real browser login 200",
+        "dashboard redirect",
+        "authenticated refresh / me 200",
+        "CSRF missing rejected 403",
+        "article seed/readback in isolated DB only",
+        "dashboard filters",
+        "open existing editor and new editor without saves",
+        "both themes",
+        "article/code/image/table",
+        "native overflow containment",
+        "return to list",
+        "real browser logout 204",
+        "me 401 and admin denied after logout",
+        "no page errors"
+      ],
+      "data": "Disposable PostgreSQL/Go account and article only; no production identity or session used"
+    }
+  ],
+  "limitations": [],
+  "cleanup": true,
+  "browser": "156.0.8078.4"
+}

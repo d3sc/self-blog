@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { api } from "$lib/api";
+  import { formatPostDate } from "$lib/site";
   import type { Post, Paginated } from "$lib/types";
   let data: Paginated<Post> | null = null;
   let status: "all" | "draft" | "published" = "all";
@@ -30,69 +31,70 @@
 </script>
 
 <svelte:head><title>Admin — Field Notes</title></svelte:head>
-<div class="flex flex-wrap items-center justify-between gap-4">
+<header class="workspace-heading">
   <div>
-    <p class="text-sm uppercase tracking-widest text-amber-700">Admin</p>
-    <h1 class="text-4xl font-bold">Your posts</h1>
+    <p class="blog-eyebrow">/ Author workspace</p>
+    <h1>Your posts<span class="terminal-accent">.</span></h1>
+    <p class="form-hint">Draft, refine, publish. Your writing in one place.</p>
   </div>
-  <a class="rounded bg-stone-900 px-4 py-2 text-white" style="color: white;" href="/admin/posts/new"
-    >New post</a
+  <a class="terminal-button" href="/admin/posts/new"
+    >New post <span aria-hidden="true">↗</span></a
   >
-</div>
-<div class="mt-8 flex gap-2">
-  {#each ["all", "draft", "published"] as option}<button
-      class="rounded border px-3 py-1 text-sm {status === option
-        ? 'bg-stone-900 text-white'
-        : ''}"
+</header>
+<div class="post-filters" role="group" aria-label="Filter posts by status">
+  {#each ["all", "draft", "published"] as option}
+    <button
+      class="filter-button"
+      aria-pressed={status === option}
       on:click={() => {
         status = option as typeof status;
         page = 1;
         load();
       }}>{option}</button
-    >{/each}
+    >
+  {/each}
 </div>
-{#if error}<p class="mt-5 rounded bg-red-50 p-3 text-red-800">
-    {error}
-  </p>{/if}{#if !data && !error}<p class="mt-8">
-    Loading posts…
-  </p>{:else if data?.items.length === 0}<p class="mt-8 text-stone-600">
-    No posts found.
-  </p>{:else}<div class="mt-6 divide-y border-y">
-    {#each data?.items ?? [] as post}<div
-        class="flex flex-wrap items-center justify-between gap-3 py-4"
-      >
+{#if error}<p class="terminal-alert" role="alert">{error}</p>{/if}
+{#if !data && !error}<p class="blog-state" role="status">Loading posts…</p>
+{:else if data?.items.length === 0}<p class="blog-state">No posts found.</p>
+{:else}<div class="admin-posts">
+    {#each data?.items ?? [] as post}
+      <article class="admin-post-row">
         <div>
-          <a class="font-semibold underline" href={"/admin/posts/" + post.id}
-            >{post.title}</a
-          >
-          <p class="text-sm text-stone-500">
-            {post.status} · updated {new Date(
-              post.updatedAt,
-            ).toLocaleDateString()}
+          <p class="blog-meta">
+            <span class="post-status">{post.status}</span> / updated
+            <time datetime={post.updatedAt}
+              >{formatPostDate(post.updatedAt)}</time
+            >
           </p>
+          <h2><a href={"/admin/posts/" + post.id}>{post.title}</a></h2>
         </div>
-        <button
-          class="text-sm text-red-700 underline"
-          on:click={() => remove(post)}>Delete</button
-        >
-      </div>{/each}
-  </div>{/if}{#if success}<p class="mt-4 text-green-800" role="status">
-    {success}
-  </p>{/if}{#if data && data.pagination.totalPages > 1}<nav
+        <div class="post-actions">
+          <a href={"/admin/posts/" + post.id}
+            >Edit ↗<span class="blog-sr-only"> {post.title}</span></a
+          ><button class="delete-post" on:click={() => remove(post)}
+            >Delete<span class="blog-sr-only"> {post.title}</span></button
+          >
+        </div>
+      </article>
+    {/each}
+  </div>{/if}
+{#if success}<p class="terminal-success" role="status">{success}</p>{/if}
+{#if data && data.pagination.totalPages > 1}<nav
     aria-label="Post pages"
-    class="mt-6 flex gap-5"
+    class="blog-pagination"
   >
     <button
       disabled={page <= 1}
       on:click={() => {
         page--;
         load();
-      }}>Previous</button
+      }}>← Previous</button
     ><span>Page {page} of {data.pagination.totalPages}</span><button
       disabled={page >= data.pagination.totalPages}
       on:click={() => {
         page++;
         load();
-      }}>Next</button
+      }}>Next →</button
     >
   </nav>{/if}

@@ -28,7 +28,7 @@ describe("public design contracts", () => {
     expect(PORTFOLIO_URL).toBe("https://d3sc.my.id/");
     expect(BLOG_THEME_KEY).not.toBe("portfolio-theme");
   });
-  it("keeps login, admin and editor paths in the legacy shell", () => {
+  it("recognizes private paths separately from public article slugs", () => {
     for (const path of [
       "/login",
       "/admin",
